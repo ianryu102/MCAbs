@@ -1,0 +1,29 @@
+/* body만 세로(column) 정렬 유지 */
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* header는 가로(row) 정렬 및 세로 중앙 맞춤 */
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* h1과 a 태그들 사이 간격 */
+    padding: 0 16px;
+}
+
+/* h1 기본 위아래 여백 제거 */
+header h1 {
+    margin: 0;
+}
+
+a {
+    color: black;
+}
+
+footer {
+    display: flex;
+    gap: 50px;
+}

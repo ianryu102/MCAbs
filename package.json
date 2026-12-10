@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "express": "^4.22.3",
+    "express-handlebars": "^3.1.0"
+  },
+  "name": "ianryu",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ianryu102/ianryu.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ianryu102/ianryu/issues"
+  },
+  "homepage": "https://github.com/ianryu102/ianryu#readme"
+}

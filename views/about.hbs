@@ -1,0 +1,39 @@
+<div class="about-container">
+    <section class="about-hero">
+        <h1>MCAbs에 대하여...</h1>
+        <p>
+            우리가 쓰는 마인크래프트 명령어의 문제점이 무엇입니까?<br>
+            바로 명령어가 너무 길어지고 <strong>가독성이 떨어진다</strong>는 것이죠.<br><br>
+            ...그래서 만들어진 <strong>MCAbs</strong>를 소개합니다!<br>
+            MCAbs(Minecraft Abstraction)는 복잡한 마인크래프트 명령어를 직관적인 프로그래밍 문법으로 추상화해 변환해 주는 <b>웹 기반 컴파일러</b>입니다.
+        </p>
+    </section>
+
+    <section class="about-compare">
+        <h2>무엇이 달라지나요?</h2>
+        <p>예를 들어, 변수 하나를 만들고 값을 10으로 설정할 때의 차이를 비교해 보세요.</p>
+
+        <div class="compare-box">
+            <div class="code-card">
+                <h3>기존 마인크래프트 명령어</h3>
+                <pre><code>scoreboard objectives add a dummy
+scoreboard players set #var a 10</code></pre>
+            </div>
+
+            <div class="code-card highlight">
+                <h3>MCAbs 문법</h3>
+                <pre><code>int a;
+a = 10;</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-features">
+        <h2>주요 특징</h2>
+        <ul>
+            <li><strong>직관적인 문법:</strong> 익숙한 변수 선언, 조건문 등의 코드로 복잡한 커맨드 블록 논리를 대체합니다.</li>
+            <li><strong>설치 없는 웹 에디터:</strong> 별도의 프로그램 설치 없이 브라우저에서 바로 작성하고 <code>.mcfunction</code> 명령어로 변환할 수 있습니다.</li>
+            <li><strong>데이터팩 친화적:</strong> 변환된 명령어를 복사해 데이터팩이나 커맨드 블록에 즉시 적용할 수 있습니다.</li>
+        </ul>
+    </section>
+</div>
