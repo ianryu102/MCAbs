@@ -1,5 +1,43 @@
-.code-editor {
-    background-color: rgb(96, 96, 96);
-    color: white;
-    font-size: 25px;
+.editor-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+/* 두 레이어에 동일한 글꼴/여백 적용 (커서 어긋남 방지) */
+#code-editor, .highlight-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: 'Consolas', 'D2Coding', monospace;
+    font-size: 15px;
+    line-height: 1.6;
+    tab-size: 4;
+    white-space: pre;
+    overflow: auto;
+    border: none;
+}
+
+/* 뒤쪽 색칠 레이어 */
+.highlight-layer {
+    color: #d4d4d4;
+    pointer-events: none;
+}
+
+/* 앞쪽 입력 레이어 */
+#code-editor {
+    background: transparent;
+    color: transparent;
+    caret-color: #ffffff;
+    resize: none;
+    outline: none;
 }

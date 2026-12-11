@@ -1,15 +1,13 @@
-
-<form style="width: 100%; height: 100%">
-    <textarea 
-    id="code-editor" 
-    name="content" 
-    rows="5" 
-    cols="40" 
-    placeholder="여기에 당신의 코드 입력."
-    style="
-    resize: none;
-    width: 100%;
-    height: 100%;
-    " class="code-editor"
-    spellcheck="false"></textarea>
+<form style="width: 100%; height: 100%;">
+    <div class="editor-wrapper">
+        <pre class="highlight-layer" aria-hidden="true"><code></code></pre>
+        <textarea 
+            id="code-editor" 
+            name="content" 
+            rows="5" 
+            cols="40" 
+            placeholder="여기에 당신의 코드 입력."
+            class="code-editor"
+            spellcheck="false"></textarea>
+    </div>
 </form>

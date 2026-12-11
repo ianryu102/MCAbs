@@ -86,5 +86,29 @@ $(document).ready(function () {
                 insert(el, '\n' + indent, start, end);
             }
         }
+        
+    });
+    const $highlightLayer = $('.highlight-layer code');
+
+    $editor.on('input', function () {
+        // 1. HTML 태그 깨짐 방지 (<, >, & 치환)
+        const currentCode = $(this).val()
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+
+        // 2. 원하는 키워드 색칠
+        const highlighted = currentCode
+            .replace(/\bint\b/g, '<span style="color: #569cd6;">int</span>')
+            .replace(/\bfor\b/g, '<span style="color: #569cd6;">for</span>')
+            .replace(/\bwhile\b/g, '<span style="color: #569cd6;">while</span>');
+        // 3. 뒤쪽 레이어에 반영 (마지막 줄바꿈 보정 포함)
+        $highlightLayer.html(highlighted + (currentCode.endsWith('\n') ? ' ' : ''));
+    });
+
+    // 4. 스크롤 동기화 추가
+    $editor.on('scroll', function () {
+        $('.highlight-layer').scrollTop($(this).scrollTop());
+        $('.highlight-layer').scrollLeft($(this).scrollLeft());
     });
 });
