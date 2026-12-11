@@ -87,4 +87,35 @@ $(document).ready(function () {
             }
         }
     });
+        $(document).ready(function () {
+        const $editor = $('#code-editor');
+        const $highlightLayer = $('.highlight-layer code');
+
+        $editor.on('input', function () {
+            // 1. HTML 태그 깨짐 방지
+            let currentCode = $(this).val()
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            const tokenRegex = /(".*?"|'.*?')|\b(int|for|while|char|float|case|switch|break|function)\b|\b(print|math|scan|display|cmd|mov)\b|\b(player)\b/g;
+
+            const highlighted = currentCode.replace(tokenRegex, (match, str, keyword, func, playerObj) => {
+                if (str)       return `<span style="color: #9dff00;">${str}</span>`;       // 연두색: 문자열
+                if (keyword)   return `<span style="color: #569cd6;">${keyword}</span>`;   // 파란색: 타입 및 제어문
+                if (func)      return `<span style="color: #ac0000;">${func}</span>`;      // 빨간색: 내장 함수 및 명령
+                if (playerObj) return `<span style="color: #06ac00;">${playerObj}</span>`; // 초록색: player
+                return match;
+            });
+
+            // 3. 뒤쪽 레이어에 반영
+            $highlightLayer.html(highlighted + (currentCode.endsWith('\n') ? ' ' : ''));
+        });
+
+        // 스크롤 동기화
+        $editor.on('scroll', function () {
+            $('.highlight-layer').scrollTop($(this).scrollTop());
+            $('.highlight-layer').scrollLeft($(this).scrollLeft());
+        });
+    });
 });
